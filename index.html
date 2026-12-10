@@ -4,8 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sharanu N Dibbadamani | Software Developer</title>
+<meta name="description" content="Sharanu N Dibbadamani - Java Developer Portfolio">
+<title>Sharanu N Dibbadamani | Java Developer</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -42,7 +45,7 @@ a {
 }
 
 .container {
-    width:min(1400px,92%);
+    width:min(1200px,92%);
     margin:auto;
 }
 
@@ -84,6 +87,7 @@ a {
 }
 
 /* Navigation */
+
 header {
     position:fixed;
     top:0;
@@ -114,7 +118,7 @@ nav {
 .nav-links {
     display:flex;
     align-items:center;
-    gap:20px;
+    gap:22px;
     list-style:none;
 }
 
@@ -139,6 +143,7 @@ nav {
 }
 
 /* Hero */
+
 .hero {
     min-height:100vh;
     display:flex;
@@ -151,7 +156,7 @@ nav {
 
 .hero-content {
     display:grid;
-    grid-template-columns:1.3fr .7fr;
+    grid-template-columns:1.25fr .75fr;
     align-items:center;
     gap:55px;
 }
@@ -237,51 +242,56 @@ nav {
     align-items:center;
 }
 
-.chip {
-    width:360px;
-    min-height:360px;
-    padding:35px 20px;
+.developer-card {
+    width:350px;
+    min-height:350px;
+    padding:35px 25px;
     border:2px solid rgba(19,213,236,.5);
     border-radius:40px;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    gap:28px;
+    gap:22px;
+    text-align:center;
     background:linear-gradient(145deg,#111e32,#0b1322);
     box-shadow:0 0 70px rgba(19,213,236,.12);
     transform:rotate(-5deg);
 }
 
-.chip i {
-    font-size:100px;
+.developer-card i {
+    font-size:90px;
     color:var(--cyan);
-    min-height:110px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition:opacity .4s ease,transform .4s ease;
 }
 
-.chip span {
+.developer-card h3 {
     font-family:'Space Grotesk',sans-serif;
-    font-size:20px;
-    font-weight:700;
-    text-align:center;
-    line-height:1.3;
-    min-height:55px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition:opacity .4s ease,transform .4s ease;
+    font-size:23px;
+    transition:.3s;
 }
 
-.chip .fade-out {
-    opacity:0;
-    transform:translateY(12px);
+.developer-card p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.tech-pills {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+.tech-pills span {
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:5px 11px;
+    color:var(--cyan);
+    font-size:12px;
 }
 
 /* Statistics */
+
 .stats {
     display:grid;
     grid-template-columns:repeat(4,1fr);
@@ -299,7 +309,7 @@ nav {
 
 .stat-card h3 {
     font-family:'Space Grotesk',sans-serif;
-    font-size:32px;
+    font-size:28px;
     color:var(--cyan);
 }
 
@@ -309,10 +319,11 @@ nav {
 }
 
 /* About */
+
 .about-grid {
     display:grid;
     grid-template-columns:1.2fr .8fr;
-    gap:35px;
+    gap:30px;
 }
 
 .about-text,
@@ -348,6 +359,7 @@ nav {
 }
 
 /* Skills */
+
 .skills-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -364,7 +376,8 @@ nav {
 
 .skill-card:hover,
 .experience-card:hover,
-.education-card:hover {
+.education-card:hover,
+.project-card:hover {
     border-color:rgba(19,213,236,.5);
     transform:translateY(-5px);
 }
@@ -386,6 +399,7 @@ nav {
 }
 
 /* Experience */
+
 .experience-list {
     display:grid;
     gap:22px;
@@ -428,10 +442,59 @@ nav {
 }
 
 .experience-card li {
-    margin:8px 0;
+    margin:9px 0;
+}
+
+/* Projects */
+
+.projects-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.project-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:27px;
+    transition:.3s;
+}
+
+.project-card i {
+    font-size:28px;
+    color:var(--cyan);
+    margin-bottom:15px;
+}
+
+.project-card h3 {
+    font-family:'Space Grotesk',sans-serif;
+    margin-bottom:10px;
+}
+
+.project-card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.project-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.project-tags span {
+    color:var(--cyan);
+    background:rgba(19,213,236,.06);
+    border:1px solid rgba(19,213,236,.18);
+    border-radius:20px;
+    padding:4px 10px;
+    font-size:11px;
 }
 
 /* Education */
+
 .education-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -439,16 +502,12 @@ nav {
 }
 
 .education-card {
-    min-height:285px;
+    min-height:250px;
     padding:30px;
     background:linear-gradient(145deg,#101a2c,#0d1423);
     border:1px solid var(--border);
-    border-radius:24px;
+    border-radius:20px;
     transition:.3s;
-}
-
-.education-card:first-child {
-    border-color:rgba(19,213,236,.4);
 }
 
 .education-card i {
@@ -466,7 +525,6 @@ nav {
 
 .education-card p {
     color:var(--muted);
-    margin-bottom:5px;
 }
 
 .education-date {
@@ -477,6 +535,7 @@ nav {
 }
 
 /* Achievements */
+
 .achievement-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -508,6 +567,7 @@ nav {
 }
 
 /* Contact */
+
 .contact-box {
     max-width:750px;
     margin:auto;
@@ -537,6 +597,7 @@ nav {
 }
 
 /* Footer */
+
 footer {
     border-top:1px solid var(--border);
     padding:25px 0;
@@ -570,6 +631,7 @@ footer {
 }
 
 /* Reveal animation */
+
 .reveal {
     opacity:0;
     transform:translateY(25px);
@@ -582,7 +644,8 @@ footer {
 }
 
 /* Responsive */
-@media(max-width:1100px) {
+
+@media(max-width:950px) {
     .nav-links {
         gap:12px;
     }
@@ -590,19 +653,21 @@ footer {
     .nav-links a {
         font-size:12px;
     }
-}
-
-@media(max-width:850px) {
-    .skills-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .education-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
 
     .hero-content {
         gap:25px;
+    }
+
+    .developer-card {
+        width:300px;
+        min-height:315px;
+    }
+}
+
+@media(max-width:850px) {
+    .skills-grid,
+    .education-grid {
+        grid-template-columns:repeat(2,1fr);
     }
 }
 
@@ -638,18 +703,14 @@ footer {
         margin-top:20px;
     }
 
-    .chip {
+    .developer-card {
         width:270px;
         min-height:270px;
+        transform:none;
     }
 
-    .chip i {
+    .developer-card i {
         font-size:75px;
-        min-height:85px;
-    }
-
-    .chip span {
-        font-size:17px;
     }
 
     .stats {
@@ -658,7 +719,8 @@ footer {
 
     .education-grid,
     .achievement-grid,
-    .skills-grid {
+    .skills-grid,
+    .projects-grid {
         grid-template-columns:1fr;
     }
 
@@ -670,6 +732,20 @@ footer {
         padding:30px 20px;
     }
 }
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+
+    .reveal {
+        opacity:1;
+        transform:none;
+    }
+}
 </style>
 </head>
 
@@ -678,8 +754,10 @@ footer {
 <div class="top-progress" id="topProgress"></div>
 
 <!-- Navigation -->
+
 <header>
 <nav class="container">
+
     <a href="#home" class="logo">Sharanu<span>.</span></a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
@@ -691,20 +769,26 @@ footer {
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+
 </nav>
 </header>
 
-<!-- Hero -->
+<main>
+
+<!-- Hero Section -->
+
 <section class="hero" id="home">
 <div class="container hero-content">
 
     <div>
+
         <span class="hero-tag">
-            <i class="fas fa-circle"></i> Software Developer
+            <i class="fas fa-circle"></i> Java Developer
         </span>
 
         <h1>
@@ -712,12 +796,14 @@ footer {
         </h1>
 
         <p class="hero-description">
-            Software Developer with 1+ year of experience in software development,
-            specializing in Java, OOP concepts, problem-solving and application development.
-            Passionate about writing clean, efficient and maintainable code and building scalable software solutions.
+            Java Developer with 1+ year of experience in software development,
+            specializing in Java programming, Object-Oriented Programming
+            and application development. Interested in building reliable,
+            maintainable and scalable software solutions using Java and Spring Boot.
         </p>
 
         <div class="hero-buttons">
+
             <a href="#contact" class="btn btn-primary">
                 <i class="fas fa-envelope"></i> Contact Me
             </a>
@@ -725,14 +811,16 @@ footer {
             <a href="#experience" class="btn btn-outline">
                 <i class="fas fa-briefcase"></i> View Experience
             </a>
+
         </div>
 
         <div class="social-links">
-            <a href="https://github.com/SharanuND" target="_blank" aria-label="GitHub">
+
+            <a href="https://github.com/SharanuND" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fab fa-github"></i>
             </a>
 
-            <a href="https://www.linkedin.com/in/sharanu-dibbadamani/" target="_blank" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/sharanu-dibbadamani/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fab fa-linkedin"></i>
             </a>
 
@@ -740,76 +828,102 @@ footer {
                 <i class="fas fa-envelope"></i>
             </a>
 
-            <a href="https://leetcode.com/u/Sharanu2001/" target="_blank" aria-label="LeetCode">
+            <a href="https://leetcode.com/u/Sharanu2001/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
                 <i class="fas fa-code"></i>
             </a>
+
         </div>
+
     </div>
 
     <div class="hero-visual">
-        <div class="chip">
-            <i id="changingIcon" class="fas fa-code"></i>
-            <span id="changingText">SOFTWARE DEVELOPMENT</span>
+
+        <div class="developer-card">
+
+            <i class="fab fa-java"></i>
+
+            <h3 id="changingText">JAVA DEVELOPMENT</h3>
+
+            <p>Building applications with clean, maintainable code.</p>
+
+            <div class="tech-pills">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>REST APIs</span>
+                <span>Backend</span>
+            </div>
+
         </div>
+
     </div>
 
 </div>
 </section>
 
 <!-- Statistics -->
+
 <div class="container stats">
+
     <div class="stat-card">
         <h3>1+</h3>
-        <p>Years of Software Experience</p>
+        <p>Year of Software Experience</p>
     </div>
 
     <div class="stat-card">
-        <h3>2</h3>
-        <p>Organizations</p>
+        <h3>Java</h3>
+        <p>Primary Programming Language</p>
     </div>
 
     <div class="stat-card">
-        <h3>6+</h3>
-        <p>Developer Platforms</p>
+        <h3>Spring Boot</h3>
+        <p>Backend Framework</p>
     </div>
 
     <div class="stat-card">
-        <h3>2</h3>
-        <p>Programming Languages</p>
+        <h3>REST</h3>
+        <p>API Development</p>
     </div>
+
 </div>
 
 <!-- About -->
+
 <section class="section" id="about">
 <div class="container">
 
     <div class="section-heading reveal">
         <h2>About <span>Me</span></h2>
-        <p>Get to know me and my professional journey</p>
+        <p>A little about my background and professional journey</p>
     </div>
 
     <div class="about-grid reveal">
 
         <div class="about-text">
+
             <p>
-                Software Developer with 1+ year of experience in software development,
-                specializing in Java, object-oriented programming concepts, problem-solving
-                and application development.
+                I am a Java Developer with 1+ year of experience in software
+                development, specializing in Java programming, Object-Oriented
+                Programming (OOP), and application development.
             </p>
 
             <p>
-                Skilled in writing clean, efficient and maintainable code, using development
-                tools and collaborating with teams to build reliable software solutions.
+                I have hands-on experience developing backend functionality
+                with Spring Boot and RESTful APIs, along with frontend
+                development using HTML, CSS, JavaScript and Bootstrap.
             </p>
 
             <p>
-                I enjoy learning new technologies, improving my programming skills and
-                developing scalable applications that solve real-world problems.
+                I enjoy solving problems, collaborating with cross-functional
+                teams, debugging applications and writing clean, efficient
+                and maintainable code. I am continuously learning and
+                exploring technologies to build better software solutions.
             </p>
+
         </div>
 
         <div class="about-highlight">
-            <h3>Professional Overview</h3>
+
+            <h3>Professional Focus</h3>
 
             <div class="highlight-item">
                 <i class="fab fa-java"></i>
@@ -817,31 +931,34 @@ footer {
             </div>
 
             <div class="highlight-item">
-                <i class="fas fa-code"></i>
-                <span>Software Development</span>
+                <i class="fas fa-leaf"></i>
+                <span>Spring Boot & RESTful APIs</span>
             </div>
 
             <div class="highlight-item">
-                <i class="fas fa-brain"></i>
-                <span>Problem Solving</span>
+                <i class="fas fa-window-maximize"></i>
+                <span>Frontend and Backend Integration</span>
+            </div>
+
+            <div class="highlight-item">
+                <i class="fas fa-bug"></i>
+                <span>Debugging & Root Cause Analysis</span>
             </div>
 
             <div class="highlight-item">
                 <i class="fas fa-users"></i>
-                <span>Team Collaboration</span>
+                <span>Team Collaboration & Ownership</span>
             </div>
 
-            <div class="highlight-item">
-                <i class="fas fa-robot"></i>
-                <span>AI-Assisted Development</span>
-            </div>
         </div>
 
     </div>
+
 </div>
 </section>
 
 <!-- Skills -->
+
 <section class="section" id="skills">
 <div class="container">
 
@@ -854,65 +971,79 @@ footer {
 
         <div class="skill-card reveal">
             <i class="fas fa-code"></i>
-            <h3>Programming Languages</h3>
-            <p>C, Java</p>
+            <h3>Programming Language</h3>
+            <p>Java</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-leaf"></i>
+            <h3>Framework & Backend</h3>
+            <p>Spring Boot, RESTful API Development, Java Servlets</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-display"></i>
+            <h3>Frontend Technologies</h3>
+            <p>HTML, CSS, JavaScript, Bootstrap</p>
         </div>
 
         <div class="skill-card reveal">
             <i class="fas fa-laptop-code"></i>
             <h3>Development & Testing</h3>
-            <p>VS Code, IntelliJ IDEA, Jira</p>
+            <p>VS Code, IntelliJ IDEA, Jira, Postman</p>
         </div>
 
         <div class="skill-card reveal">
             <i class="fab fa-git-alt"></i>
-            <h3>Version Control & Collaboration</h3>
-            <p>Git, GitHub, Bitbucket, SourceTree, GitLab</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <i class="fas fa-brain"></i>
-            <h3>Soft Skills</h3>
-            <p>
-                Problem Solving, Project Management, Communication,
-                Ownership, Team Collaboration
-            </p>
+            <h3>Version Control</h3>
+            <p>Git, GitHub, Bitbucket, GitLab</p>
         </div>
 
         <div class="skill-card reveal">
             <i class="fas fa-robot"></i>
-            <h3>AI-Assisted Development Tools</h3>
+            <h3>AI-Assisted Development</h3>
             <p>GitHub Copilot, Codex, Claude</p>
         </div>
 
         <div class="skill-card reveal">
-            <i class="fas fa-object-group"></i>
+            <i class="fas fa-brain"></i>
             <h3>Core Concepts</h3>
-            <p>
-                Object-Oriented Programming, Application Development,
-                Clean Code, Maintainable Software
-            </p>
+            <p>OOP, Problem Solving, Application Development, Clean Code</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-users"></i>
+            <h3>Professional Skills</h3>
+            <p>Communication, Project Management, Ownership, Team Collaboration</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-gears"></i>
+            <h3>Engineering Practices</h3>
+            <p>Debugging, Troubleshooting, Testing, Root Cause Analysis</p>
         </div>
 
     </div>
+
 </div>
 </section>
 
 <!-- Experience -->
+
 <section class="section" id="experience">
 <div class="container">
 
     <div class="section-heading reveal">
         <h2>Work <span>Experience</span></h2>
-        <p>My professional journey</p>
+        <p>My professional journey and contributions</p>
     </div>
 
     <div class="experience-list">
 
-        <!-- Thingularity Consulting -->
         <div class="experience-card reveal">
 
             <div class="experience-header">
+
                 <div>
                     <h3>Software Engineer</h3>
                     <p class="company">
@@ -921,93 +1052,169 @@ footer {
                 </div>
 
                 <span class="date">May 2024 – September 2025</span>
+
             </div>
 
             <ul>
+
                 <li>
-                    Developed and integrated BLE-based lock/unlock functionality on
-                    CYBT-413061-02 for Royal Enfield Flying Flea C6, contributing to
-                    the successful production launch in April 2026.
+                    Collaborated with cross-functional teams to understand
+                    project requirements, troubleshoot technical challenges
+                    and deliver reliable solutions within development timelines.
                 </li>
 
                 <li>
-                    Developed BR/EDR (Classic Bluetooth) profiles and collaborated
-                    on debugging and validation of Bluetooth Classic profiles
-                    (A2DP, AVRCP and HFP), ensuring stable interoperability across
-                    mobile devices and vehicle infotainment systems.
+                    Led the development of the SGI Lighting application
+                    for smart-home lighting automation and control.
+                </li>
+
+                <li>
+                    Used Spring Boot to develop RESTful APIs, enabling
+                    communication between frontend and backend systems.
+                </li>
+
+                <li>
+                    Worked with the UI/UX design team to refine wireframes,
+                    improve user workflows and deliver seamless website navigation.
+                </li>
+
+                <li>
+                    Developed responsive and user-friendly web interfaces
+                    using HTML, CSS, JavaScript and Bootstrap.
+                </li>
+
+                <li>
+                    Designed and developed a web-based Language Translator
+                    application with HTML, CSS and JavaScript on the frontend
+                    and Java on the backend. Integrated both layers using
+                    Java Servlets and connected the application to the
+                    MyMemory Translation API for multilingual text translation.
+                </li>
+
+                <li>
+                    Performed product testing and troubleshooting, identifying
+                    and resolving real-world issues through systematic debugging,
+                    root cause analysis and effective fixes.
                 </li>
 
                 <li>
                     Developed a Python-based firmware flashing automation tool,
-                    reducing manual flashing time by approximately 1 minute per
-                    deployment and improving developer productivity.
+                    reducing manual flashing time by approximately one minute
+                    per deployment and improving team productivity.
                 </li>
 
-                <li>
-                    Developed a serial UART driver on STM32 for a gaming machine
-                    to handle POG422, USG and SAS data, transferred it to ESP32-S3
-                    and pushed the processed data to a mobile application through
-                    BLE UART service.
-                </li>
-
-                <li>
-                    Designed and developed UART commands on ESP32 for a smart spoon,
-                    enabling seamless communication between the mobile application
-                    and ESP32 through BLE UART service for diet monitoring.
-                    Implemented Wi-Fi provisioning through BLE for connectivity
-                    for client Spoonified.
-                </li>
-
-                <li>
-                    Collaborated with the UI/UX team to refine wireframes and
-                    improve the user interface of BLE mobile applications and
-                    IoT platforms, ensuring usability and customer experience
-                    for client SGI Lighting.
-                </li>
-
-                <li>
-                    Conducted extensive product testing, identifying and resolving
-                    real-world device issues through systematic debugging and fixes.
-                </li>
             </ul>
-        </div>
 
-        <!-- Exposys Data Labs -->
-        <div class="experience-card reveal">
-
-            <div class="experience-header">
-                <div>
-                    <h3>Software Developer – Internship</h3>
-                    <p class="company">
-                        Exposys Data Labs | Bangalore
-                    </p>
-                </div>
-
-                <span class="date">July 2021 – August 2021</span>
-            </div>
-
-            <ul>
-                <li>
-                    Learned the fundamentals of web technologies, including
-                    HTML, CSS, JavaScript and Python.
-                </li>
-
-                <li>
-                    Developed a language translator web application using the
-                    Googletrans Python package.
-                </li>
-
-                <li>
-                    Deployed and hosted the application on the Heroku cloud platform.
-                </li>
-            </ul>
         </div>
 
     </div>
+
+</div>
+</section>
+
+<!-- Projects -->
+
+<section class="section" id="projects">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <h2>Selected <span>Projects</span></h2>
+        <p>Applications and development work highlighted in my experience</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card reveal">
+
+            <i class="fas fa-lightbulb"></i>
+
+            <h3>SGI Smart Lighting Application</h3>
+
+            <p>
+                Contributed to the development of a smart-home lighting
+                application, focusing on lighting automation and control.
+                Worked with cross-functional and UI/UX teams to improve
+                application workflows and usability.
+            </p>
+
+            <div class="project-tags">
+                <span>Application Development</span>
+                <span>UI/UX Collaboration</span>
+                <span>Smart Home</span>
+            </div>
+
+        </div>
+
+        <div class="project-card reveal">
+
+            <i class="fas fa-language"></i>
+
+            <h3>Web-Based Language Translator</h3>
+
+            <p>
+                Built a multilingual translation application with a
+                browser-based frontend and Java backend. Connected
+                frontend and backend using Java Servlets and integrated
+                the MyMemory Translation API.
+            </p>
+
+            <div class="project-tags">
+                <span>Java</span>
+                <span>Java Servlets</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </div>
+
+        <div class="project-card reveal">
+
+            <i class="fas fa-plug"></i>
+
+            <h3>Spring Boot REST APIs</h3>
+
+            <p>
+                Developed RESTful backend APIs using Spring Boot to support
+                communication between frontend and backend components
+                for application functionality.
+            </p>
+
+            <div class="project-tags">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>REST APIs</span>
+            </div>
+
+        </div>
+
+        <div class="project-card reveal">
+
+            <i class="fas fa-microchip"></i>
+
+            <h3>Firmware Flashing Automation Tool</h3>
+
+            <p>
+                Created a Python-based automation tool for the product team
+                that reduced manual firmware flashing time by approximately
+                one minute per deployment.
+            </p>
+
+            <div class="project-tags">
+                <span>Python</span>
+                <span>Automation</span>
+                <span>Productivity</span>
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 </section>
 
 <!-- Education -->
+
 <section class="section" id="education">
 <div class="container">
 
@@ -1019,66 +1226,102 @@ footer {
     <div class="education-grid">
 
         <div class="education-card reveal">
+
             <i class="fas fa-university"></i>
+
             <h3>SDMCET, Dharwad</h3>
+
             <p>Electrical & Electronics Engineering</p>
+
             <span class="education-date">2018 – 2022</span>
+
         </div>
 
         <div class="education-card reveal">
+
             <i class="fas fa-book-open"></i>
+
             <h3>Aryabhata PU Science College, Dharwad</h3>
+
             <p>PCMB</p>
+
             <span class="education-date">2016 – 2018</span>
+
         </div>
 
         <div class="education-card reveal">
+
             <i class="fas fa-school"></i>
+
             <h3>Kendriya Vidyalaya Sangathan, Dharwad</h3>
+
             <p>CBSE</p>
+
             <span class="education-date">2006 – 2016</span>
+
         </div>
 
     </div>
+
 </div>
 </section>
 
 <!-- Achievements -->
+
 <section class="section" id="achievements">
 <div class="container">
 
     <div class="section-heading reveal">
         <h2>Achievements & <span>Activities</span></h2>
-        <p>Sports and extracurricular achievements</p>
+        <p>Sports achievements and leadership experience</p>
     </div>
 
     <div class="achievement-grid">
 
         <div class="achievement-card reveal">
+
             <i class="fas fa-medal"></i>
+
             <h3>National-Level Hockey</h3>
-            <p>Represented KVS NAL, Bangalore 2 times.</p>
-        </div>
 
-        <div class="achievement-card reveal">
-            <i class="fas fa-trophy"></i>
-            <h3>Regional-Level Hockey</h3>
             <p>
-                Represented KVS, Dharwad 5 times and served as Captain 2 times.
+                Represented KVS NAL, Bangalore twice at the national level.
             </p>
+
         </div>
 
         <div class="achievement-card reveal">
+
+            <i class="fas fa-trophy"></i>
+
+            <h3>Regional-Level Hockey</h3>
+
+            <p>
+                Represented KVS, Dharwad five times and served as
+                team captain twice.
+            </p>
+
+        </div>
+
+        <div class="achievement-card reveal">
+
             <i class="fas fa-award"></i>
+
             <h3>Taluk & District-Level Hockey</h3>
-            <p>Represented Dharwad district 5 times.</p>
+
+            <p>
+                Represented Dharwad district five times.
+            </p>
+
         </div>
 
     </div>
+
 </div>
 </section>
 
 <!-- Contact -->
+
 <section class="section" id="contact">
 <div class="container">
 
@@ -1088,36 +1331,46 @@ footer {
     </div>
 
     <div class="contact-box reveal">
+
         <h3>Have an opportunity or project?</h3>
 
         <p>
-            I'm open to discussing software development opportunities,
-            technical collaborations and interesting projects.
+            I'm open to discussing Java development opportunities,
+            software projects and technical collaborations.
         </p>
 
         <a class="contact-email" href="mailto:work.sharanu@gmail.com">
-            <i class="fas fa-envelope"></i> work.sharanu@gmail.com
+            <i class="fas fa-envelope"></i>
+            work.sharanu@gmail.com
         </a>
 
         <br>
 
         <a href="mailto:work.sharanu@gmail.com" class="btn btn-primary">
-            Send Me an Email <i class="fas fa-paper-plane"></i>
+            Send Me an Email
+            <i class="fas fa-paper-plane"></i>
         </a>
+
     </div>
 
 </div>
 </section>
 
+</main>
+
 <!-- Footer -->
+
 <footer>
 <div class="container">
-    <p>© 2026 Sharanu N Dibbadamani. All rights reserved.</p>
+
+    <p>© <span id="year"></span> Sharanu N Dibbadamani. All rights reserved.</p>
+
     <p>
         Designed with
         <i class="fas fa-heart" style="color:#13d5ec"></i>
         and passion for technology.
     </p>
+
 </div>
 </footer>
 
@@ -1127,127 +1380,160 @@ footer {
 
 <script>
 
-// Mobile navigation
+// Mobile Navigation
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
 
     const icon = menuToggle.querySelector("i");
-    icon.classList.toggle("fa-bars");
-    icon.classList.toggle("fa-xmark");
+
+    icon.classList.toggle("fa-bars", !isOpen);
+    icon.classList.toggle("fa-xmark", isOpen);
+
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
 
+        menuToggle.setAttribute("aria-expanded", "false");
+
         const icon = menuToggle.querySelector("i");
+
         icon.classList.add("fa-bars");
         icon.classList.remove("fa-xmark");
+
     });
+
 });
 
-// Rotating hero content
+// Rotating Hero Content
+
 const changingText = document.getElementById("changingText");
-const changingIcon = document.getElementById("changingIcon");
 
 const heroItems = [
-    {
-        text: "SOFTWARE DEVELOPMENT",
-        icon: "fas fa-code"
-    },
-    {
-        text: "JAVA DEVELOPMENT",
-        icon: "fab fa-java"
-    },
-    {
-        text: "PROBLEM SOLVING",
-        icon: "fas fa-brain"
-    },
-    {
-        text: "APPLICATION DEVELOPMENT",
-        icon: "fas fa-laptop-code"
-    }
+    "JAVA DEVELOPMENT",
+    "SPRING BOOT",
+    "REST API DEVELOPMENT",
+    "APPLICATION DEVELOPMENT"
 ];
 
 let currentIndex = 0;
 
 setInterval(() => {
-    changingText.classList.add("fade-out");
-    changingIcon.classList.add("fade-out");
+
+    changingText.style.opacity = "0";
+    changingText.style.transform = "translateY(8px)";
 
     setTimeout(() => {
+
         currentIndex = (currentIndex + 1) % heroItems.length;
 
-        changingText.textContent = heroItems[currentIndex].text;
-        changingIcon.className = heroItems[currentIndex].icon;
+        changingText.textContent = heroItems[currentIndex];
 
-        changingText.classList.remove("fade-out");
-        changingIcon.classList.remove("fade-out");
-    }, 400);
+        changingText.style.opacity = "1";
+        changingText.style.transform = "translateY(0)";
 
-}, 2000);
+    }, 300);
 
-// Scroll progress and back-to-top
+}, 2200);
+
+// Scroll Progress and Back to Top
+
 const progress = document.getElementById("topProgress");
 const backToTop = document.getElementById("backToTop");
 
-window.addEventListener("scroll", () => {
+function handleScroll() {
+
     const scrollTop = window.scrollY;
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
     const percentage = scrollHeight > 0
         ? (scrollTop / scrollHeight) * 100
         : 0;
 
     progress.style.width = percentage + "%";
+
     backToTop.classList.toggle("show", scrollTop > 400);
-});
 
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
+    // Active Navigation Link
 
-// Reveal animations
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-// Active navigation link
-const sections = document.querySelectorAll("section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
     let currentSection = "";
 
-    sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 150) {
+    document.querySelectorAll("main section[id]").forEach(section => {
+
+        if (scrollTop >= section.offsetTop - 160) {
             currentSection = section.id;
         }
+
     });
 
-    navigationLinks.forEach(link => {
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
         link.classList.toggle(
             "active",
             link.getAttribute("href") === "#" + currentSection
         );
+
     });
+
+}
+
+window.addEventListener("scroll", handleScroll, { passive:true });
+
+handleScroll();
+
+// Back to Top
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
 });
+
+// Reveal Animations
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold:0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+// Dynamic Footer Year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 </script>
 
