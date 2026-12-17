@@ -1,563 +1,365 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sharanu N Dibbadamani | Embedded Firmware Engineer</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+<meta name="description" content="Embedded Firmware Engineer with 3+ years of experience in microcontrollers, firmware debugging, Bluetooth, RTOS and IoT.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<noscript><style>#tear{display:none}</style></noscript>
 <style>
-:root {
-    --bg:#080e1d;
-    --card:#101827;
-    --cyan:#13d5ec;
-    --blue:#388bff;
-    --purple:#a16bff;
-    --white:#edf3ff;
-    --muted:#9aaac2;
-    --border:rgba(148,163,184,.16);
-}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.7;overflow-x:hidden}
+:root{--bd:#0a1226;--sm:#17804f;--cu:#e3b05b;--sk:#efeadc;--mu:#8c96ab;--ln:rgba(239,234,220,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 Figtree,sans-serif;background:var(--bd);color:var(--sk);overflow-x:hidden}
+body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
-.container{width:min(1400px,92%);margin:auto}
-.section{padding:85px 0}
-.section-heading{text-align:center;margin-bottom:45px}
-.section-heading h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,42px);margin-bottom:10px}
-.section-heading h2 span,.gradient-text{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-.section-heading p{color:var(--muted)}
-.top-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));z-index:2000}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+.w{width:min(1180px,90%);margin:auto}
+
+/* Tear intro */
+#tear{position:fixed;inset:0;z-index:100;touch-action:none;cursor:ew-resize}
+.half{position:absolute;inset:0;transform-origin:100% 50%;filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));will-change:transform}
+.cover{position:absolute;inset:0;background:radial-gradient(circle,rgba(227,176,91,.45) 1.5px,transparent 2px) 0 0/34px 34px,var(--sm);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 7vw}
+.cover h1{font-size:clamp(40px,8.5vw,128px);font-weight:800;line-height:.95}
+.cover p{font:600 clamp(18px,2.2vw,26px)/1.3 'Bricolage Grotesque',sans-serif}
+#tear:focus-visible{outline-offset:-8px}
 
 /* Navigation */
-header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(8,14,29,.9);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
-nav{height:76px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700}
-.logo span{color:var(--cyan)}
-.nav-links{display:flex;align-items:center;gap:20px;list-style:none}
-.nav-links a{font-size:13px;color:var(--muted);transition:.3s}
-.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
-.menu-toggle{display:none;background:none;border:none;color:white;font-size:25px;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,18,38,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+nav{height:64px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mu)}
+nav ul a:hover{color:var(--cu)}
 
 /* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:125px 0 75px;background:radial-gradient(circle at 80% 30%,rgba(31,110,190,.14),transparent 35%),radial-gradient(circle at 15% 70%,rgba(19,213,236,.08),transparent 30%)}
-.hero-content{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:55px}
-.hero-tag{display:inline-block;padding:8px 16px;border:1px solid rgba(19,213,236,.35);border-radius:30px;color:var(--cyan);background:rgba(19,213,236,.06);font-size:13px;margin-bottom:24px}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,5.5vw,66px);line-height:1.13;margin-bottom:22px}
-.hero-description{color:var(--muted);font-size:17px;max-width:650px;margin-bottom:30px}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:14px;transition:.3s}
-.btn-primary{background:linear-gradient(100deg,var(--cyan),var(--blue));color:#06101c}
-.btn-outline{border:1px solid var(--cyan);color:var(--cyan)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(19,213,236,.15)}
-.social-links{display:flex;gap:20px}
-.social-links a{color:var(--muted);font-size:21px;transition:.3s}
-.social-links a:hover{color:var(--cyan);transform:translateY(-3px)}
-.hero-visual{display:flex;justify-content:center;align-items:center}
-.chip{width:360px;min-height:360px;padding:35px 20px;border:2px solid rgba(19,213,236,.5);border-radius:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:linear-gradient(145deg,#111e32,#0b1322);box-shadow:0 0 70px rgba(19,213,236,.12);transform:rotate(-5deg)}
-.chip i{font-size:100px;color:var(--cyan);min-height:110px;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,transform .4s ease}
-.chip span{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;text-align:center;line-height:1.3;min-height:55px;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,transform .4s ease}
-.chip .fade-out{opacity:0;transform:translateY(12px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px}
+.hero h1{font-size:clamp(48px,9.5vw,136px);font-weight:800;line-height:.92;margin-bottom:28px}
+.lead{font:600 clamp(20px,2.6vw,30px)/1.2 'Bricolage Grotesque',sans-serif;color:var(--cu);margin-bottom:16px}
+.d{max-width:62ch;color:var(--mu);margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.b{padding:12px 22px;border:1px solid var(--cu);border-radius:6px;font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.b.p{background:var(--cu);color:var(--bd)}
+.b:hover{background:var(--sk);border-color:var(--sk);color:var(--bd)}
+.soc{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mu);font-size:15px}
+.soc a:hover{color:var(--cu)}
+.also{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:48px;padding-top:20px;border-top:1px solid var(--ln);font:600 18px 'Bricolage Grotesque',sans-serif;color:var(--mu)}
 
-/* Statistics */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-20px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:24px;text-align:center}
-.stat-card h3{font-family:'Space Grotesk',sans-serif;font-size:32px;color:var(--cyan)}
-.stat-card p{color:var(--muted);font-size:13px}
+/* Sections */
+.s{border-top:1px solid var(--ln);padding:84px 0}
+.row{display:grid;grid-template-columns:minmax(170px,1fr) 3.2fr;gap:40px}
+.row h2{font-size:30px;margin-bottom:6px}
+.row .sub{color:var(--mu);font-size:14px}
+.t p{max-width:66ch;color:#cfd0cc;margin-bottom:16px}
+.stt{display:flex;flex-wrap:wrap;gap:14px 48px;margin:34px 0}
+.stt b{display:block;font:800 32px 'Bricolage Grotesque',sans-serif;color:var(--cu);line-height:1.1}
+.stt span{color:var(--mu);font-size:14px}
+.ov{list-style:none;border-top:1px solid var(--ln)}
+.ov li{padding:12px 0;border-bottom:1px solid var(--ln)}
+.kv{display:grid;grid-template-columns:minmax(170px,1fr) 2.4fr;gap:8px 30px;padding:20px 0;border-top:1px solid var(--ln)}
+.kv b{display:block;font:600 18px/1.3 'Bricolage Grotesque',sans-serif}
+.kv i{display:block;font-style:normal;color:var(--cu)}
+.kv small{display:block;color:var(--mu);font-size:14px}
+.kv>div+div{color:#c9cac6}
+.kv ul{padding-left:18px}
+.kv li{margin:4px 0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.cg a{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--ln);font-size:15px;line-height:1.4}
+.cg span{color:var(--mu);font-size:13px;white-space:nowrap}
+.cg a:hover,.pr a:hover{color:var(--cu)}
+.pr a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--ln);font:600 clamp(19px,2.2vw,24px) 'Bricolage Grotesque',sans-serif;transition:color .2s,padding .2s}
+.pr a:hover{padding-left:14px}
+.pr span{font:400 14px Figtree,sans-serif;color:var(--mu);text-align:right}
+.mail{display:inline-block;font:600 clamp(18px,2.2vw,24px)/1.3 'Bricolage Grotesque',sans-serif;color:var(--cu);overflow-wrap:anywhere;margin-top:6px;border-bottom:1px solid var(--cu)}
+.mail:hover{color:var(--sk);border-color:var(--sk)}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:14px}
 
-/* About */
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px}
-.about-text,.about-highlight{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:30px}
-.about-text p{color:var(--muted);margin-bottom:16px}
-.about-highlight h3{font-family:'Space Grotesk',sans-serif;margin-bottom:20px}
-.highlight-item{display:flex;gap:14px;align-items:center;margin:17px 0;color:var(--muted)}
-.highlight-item i{color:var(--cyan);font-size:19px;width:25px}
+/* Physics pit */
+#pit{position:relative;height:340px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-bottom:30px;touch-action:pan-y}
+.chip{position:absolute;left:0;top:0;padding:7px 16px;border-radius:99px;border:1px solid var(--cu);background:var(--bd);color:var(--sk);font:600 14px Figtree,sans-serif;cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
+.chip.a{background:var(--cu);color:var(--bd)}
+.chip:active{cursor:grabbing}
 
-/* Skills */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:25px;transition:.3s}
-.skill-card:hover,.experience-card:hover,.education-card:hover,.certificate-card:hover{border-color:rgba(19,213,236,.5);transform:translateY(-5px)}
-.skill-card i{font-size:27px;color:var(--cyan);margin-bottom:16px}
-.skill-card h3{font-family:'Space Grotesk',sans-serif;margin-bottom:12px}
-.skill-card p{color:var(--muted);font-size:14px}
-
-/* Experience */
-.experience-list{display:grid;gap:22px}
-.experience-card{padding:30px;border-radius:15px;background:var(--card);border:1px solid var(--border);transition:.3s}
-.experience-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-bottom:18px}
-.experience-header h3{font-family:'Space Grotesk',sans-serif;font-size:21px}
-.company{color:var(--cyan);font-weight:600}
-.date{color:var(--muted);font-size:13px}
-.experience-card ul{padding-left:20px;color:var(--muted)}
-.experience-card li{margin:8px 0}
-
-/* Education */
-.education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
-.education-card{min-height:285px;padding:30px;background:linear-gradient(145deg,#101a2c,#0d1423);border:1px solid var(--border);border-radius:24px;transition:.3s}
-.education-card:first-child{border-color:rgba(19,213,236,.4)}
-.education-card i{font-size:29px;color:var(--cyan);margin-bottom:25px}
-.education-card h3{font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.4;margin-bottom:10px}
-.education-card p{color:var(--muted);margin-bottom:5px}
-.education-date{color:var(--cyan);display:block;margin-top:20px;font-size:15px}
-
-/* Certifications */
-.cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.certificate-card{display:flex;align-items:flex-start;gap:11px;padding:16px;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:.3s}
-.certificate-icon{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:rgba(19,213,236,.1);color:var(--cyan);font-size:15px}
-.certificate-card h3{font-size:13px;line-height:1.45;margin-bottom:5px;overflow-wrap:anywhere}
-.certificate-card p{font-size:11px;color:var(--muted);margin-bottom:5px}
-.certificate-card a{font-size:11px;color:var(--cyan)}
-.certificate-card a:hover{text-decoration:underline}
-
-/* Achievements */
-.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.achievement-card{text-align:center;padding:28px 20px;border-radius:14px;border:1px solid var(--border);background:var(--card)}
-.achievement-card i{font-size:34px;color:var(--cyan);margin-bottom:15px}
-.achievement-card h3{font-size:18px;margin-bottom:8px}
-.achievement-card p{color:var(--muted);font-size:14px}
-
-/* Profiles */
-.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.profile-card{display:flex;align-items:center;gap:17px;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:13px;transition:.3s}
-.profile-card:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.profile-card i{font-size:29px;color:var(--cyan)}
-.profile-card h3{font-size:16px}
-.profile-card p{color:var(--muted);font-size:13px}
-
-/* Contact */
-.contact-box{max-width:750px;margin:auto;padding:45px;text-align:center;border:1px solid rgba(19,213,236,.3);border-radius:18px;background:linear-gradient(145deg,#111d31,#0c1525)}
-.contact-box h3{font-family:'Space Grotesk',sans-serif;font-size:27px;margin-bottom:12px}
-.contact-box p{color:var(--muted);margin-bottom:25px}
-.contact-email{display:inline-block;color:var(--cyan);font-size:18px;margin-bottom:25px}
-
-/* Footer */
-footer{border-top:1px solid var(--border);padding:25px 0;text-align:center;color:var(--muted);font-size:13px}
-.back-to-top{position:fixed;right:25px;bottom:25px;width:45px;height:45px;display:grid;place-items:center;background:var(--cyan);color:#06101c;border:none;border-radius:10px;cursor:pointer;opacity:0;visibility:hidden;transition:.3s;z-index:900}
-.back-to-top.show{opacity:1;visibility:visible}
-
-/* Reveal animation */
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* Responsive */
-@media(max-width:1100px){
-    .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .nav-links{gap:12px}
-    .nav-links a{font-size:12px}
-}
-@media(max-width:850px){
-    .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .skills-grid{grid-template-columns:repeat(2,1fr)}
-    .education-grid{grid-template-columns:repeat(2,1fr)}
-    .hero-content{gap:25px}
-}
-@media(max-width:700px){
-    .menu-toggle{display:block}
-    .nav-links{position:absolute;top:76px;left:0;width:100%;padding:20px 5%;display:none;flex-direction:column;align-items:flex-start;gap:18px;background:#0c1424;border-bottom:1px solid var(--border)}
-    .nav-links.open{display:flex}
-    .hero-content,.about-grid{grid-template-columns:1fr}
-    .hero-visual{margin-top:20px}
-    .chip{width:270px;min-height:270px}
-    .chip i{font-size:75px;min-height:85px}
-    .chip span{font-size:17px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .education-grid,.achievement-grid,.profile-grid,.cert-grid,.skills-grid{grid-template-columns:1fr}
-    .section{padding:70px 0}
-    .contact-box{padding:30px 20px}
+@media(max-width:800px){
+  .row,.kv,.cg{grid-template-columns:1fr}
+  .row{gap:24px}
+  nav li:not(:last-child){display:none}
+  .s{padding:64px 0}
 }
 </style>
 </head>
-
 <body>
-<div class="top-progress" id="topProgress"></div>
+
+<div id="tear">
+  <div class="half"><div class="cover">
+    <h1>Firmware engineer who builds.</h1>
+    <p>Sharanu N Dibbadamani, Embedded Firmware Engineer</p>
+  </div></div>
+</div>
 
 <header>
-<nav class="container">
-    <a href="#home" class="logo">Sharanu<span>.</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
-    <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
+<nav class="w">
+  <a href="#home" class="logo">Sharanu</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 </header>
 
-<!-- Hero -->
 <section class="hero" id="home">
-<div class="container hero-content">
-    <div>
-        <span class="hero-tag"><i class="fas fa-circle"></i> Embedded Firmware Engineer</span>
-        <h1>Hi, I'm <span class="gradient-text">Sharanu N Dibbadamani</span></h1>
-        <p class="hero-description">Embedded Firmware Engineer with 3+ years of experience in embedded software development, microcontrollers, firmware debugging, Bluetooth technologies, RTOS and IoT applications. Passionate about building reliable and efficient embedded solutions.</p>
-        <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Me</a>
-            <a href="#experience" class="btn btn-outline"><i class="fas fa-briefcase"></i> View Experience</a>
-        </div>
-        <div class="social-links">
-            <a href="https://github.com/SharanuND" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/sharanu-dibbadamani/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:work.sharanu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://leetcode.com/u/Sharanu2001/" target="_blank" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-        </div>
-    </div>
-
-    <div class="hero-visual">
-        <div class="chip">
-            <i id="changingIcon" class="fas fa-microchip"></i>
-            <span id="changingText">EMBEDDED SYSTEMS</span>
-        </div>
-    </div>
+<div class="w">
+  <h1>Sharanu N<br>Dibbadamani</h1>
+  <p class="lead">Firmware engineer who builds.</p>
+  <p class="d">Embedded Firmware Engineer with 3+ years of experience in embedded software development, microcontrollers, firmware debugging, Bluetooth technologies, RTOS and IoT applications. Passionate about building reliable and efficient embedded solutions.</p>
+  <div class="btns">
+    <a href="#contact" class="b p">Contact me</a>
+    <a href="#experience" class="b">View experience</a>
+  </div>
+  <div class="soc">
+    <a href="https://github.com/SharanuND" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/sharanu-dibbadamani/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:work.sharanu@gmail.com">Email</a>
+    <a href="https://leetcode.com/u/Sharanu2001/" target="_blank" rel="noopener">LeetCode</a>
+  </div>
+  <div class="also"><span>Embedded Systems</span><span>Mobile App Development</span><span>Web Development</span><span>Teacher</span></div>
 </div>
 </section>
 
-<!-- Statistics -->
-<div class="container stats">
-    <div class="stat-card"><h3>3+</h3><p>Years of Experience</p></div>
-    <div class="stat-card"><h3>3</h3><p>Organizations</p></div>
-    <div class="stat-card"><h3>15</h3><p>Certifications</p></div>
-    <div class="stat-card"><h3>6+</h3><p>Developer Platforms</p></div>
-</div>
-
-<!-- About -->
-<section class="section" id="about">
-<div class="container">
-    <div class="section-heading reveal"><h2>About <span>Me</span></h2><p>A little about my professional journey</p></div>
-    <div class="about-grid reveal">
-        <div class="about-text">
-            <p>I am an Embedded Firmware Engineer with experience in developing firmware for microcontroller-based products and connected devices.</p>
-            <p>My technical experience includes Embedded C/C++, bare-metal programming, RTOS, device drivers, communication protocols, Bluetooth technologies, firmware debugging and IoT integration.</p>
-            <p>I have worked with platforms such as STM32, ESP32, NXP S32K3XX and Cypress/Infineon Bluetooth devices. I enjoy solving hardware-software integration challenges and developing dependable firmware solutions.</p>
-        </div>
-        <div class="about-highlight">
-            <h3>Professional Overview</h3>
-            <div class="highlight-item"><i class="fas fa-microchip"></i><span>Embedded Firmware Development</span></div>
-            <div class="highlight-item"><i class="fas fa-bluetooth-b"></i><span>Bluetooth & Wireless Connectivity</span></div>
-            <div class="highlight-item"><i class="fas fa-memory"></i><span>Microcontrollers & Device Drivers</span></div>
-            <div class="highlight-item"><i class="fas fa-network-wired"></i><span>Communication Protocols</span></div>
-            <div class="highlight-item"><i class="fas fa-cloud"></i><span>IoT & Cloud Integration</span></div>
-        </div>
+<section class="s" id="about">
+<div class="w row">
+  <div><h2>About</h2><p class="sub">A little about my professional journey</p></div>
+  <div class="t">
+    <p>I am an Embedded Firmware Engineer with experience in developing firmware for microcontroller-based products and connected devices.</p>
+    <p>My technical experience includes Embedded C/C++, bare-metal programming, RTOS, device drivers, communication protocols, Bluetooth technologies, firmware debugging and IoT integration.</p>
+    <p>I have worked with platforms such as STM32, ESP32, NXP S32K3XX and Cypress/Infineon Bluetooth devices. I enjoy solving hardware-software integration challenges and developing dependable firmware solutions.</p>
+    <div class="stt">
+      <div><b>3+</b><span>Years of experience</span></div>
+      <div><b>3</b><span>Organizations</span></div>
+      <div><b>15</b><span>Certifications</span></div>
+      <div><b>6+</b><span>Developer platforms</span></div>
     </div>
+    <ul class="ov">
+      <li>Embedded Firmware Development</li>
+      <li>Bluetooth &amp; Wireless Connectivity</li>
+      <li>Microcontrollers &amp; Device Drivers</li>
+      <li>Communication Protocols</li>
+      <li>IoT &amp; Cloud Integration</li>
+    </ul>
+  </div>
 </div>
 </section>
 
-<!-- Skills -->
-<section class="section" id="skills">
-<div class="container">
-    <div class="section-heading reveal"><h2>Technical <span>Skills</span></h2><p>Technologies, tools and platforms I work with</p></div>
-    <div class="skills-grid">
-        <div class="skill-card reveal"><i class="fas fa-code"></i><h3>Programming Languages</h3><p>C, C++, Python</p></div>
-        <div class="skill-card reveal"><i class="fas fa-microchip"></i><h3>Embedded Systems</h3><p>Embedded C, Bare-metal Programming, Device Drivers, Bootloaders, DMA, Firmware Debugging</p></div>
-        <div class="skill-card reveal"><i class="fas fa-tasks"></i><h3>RTOS</h3><p>FreeRTOS, Zephyr RTOS, Tasks, Queues, Semaphores, Mutexes, Timers</p></div>
-        <div class="skill-card reveal"><i class="fas fa-network-wired"></i><h3>Communication Protocols</h3><p>UART, SPI, I2C, CAN, MQTT</p></div>
-        <div class="skill-card reveal"><i class="fab fa-bluetooth-b"></i><h3>Wireless Technologies</h3><p>BLE, Classic Bluetooth, A2DP, AVRCP, HFP, Wi-Fi</p></div>
-        <div class="skill-card reveal"><i class="fas fa-memory"></i><h3>Microcontrollers</h3><p>STM32, ESP32, NXP S32K3XX, CYBT-413061-02</p></div>
-        <div class="skill-card reveal"><i class="fas fa-tools"></i><h3>Development Tools</h3><p>Git, GitHub, GitLab, Bitbucket, SourceTree, TortoiseGit, MATLAB, Simulink</p></div>
-        <div class="skill-card reveal"><i class="fas fa-bug"></i><h3>Debugging & Testing</h3><p>JTAG, GDB, Logic Analyzer, Oscilloscope, Docklight, TestLink, Bugzilla</p></div>
-        <div class="skill-card reveal"><i class="fas fa-cloud"></i><h3>IoT & Other Tools</h3><p>AWS IoT Core, SavvyCAN, PEAK CAN View, OBD Emulator, MS Excel</p></div>
-    </div>
+<section class="s" id="skills">
+<div class="w row">
+  <div><h2>Technical skills</h2><p class="sub">Technologies, tools and platforms I work with</p></div>
+  <div><div id="pit"></div><div id="sk"></div></div>
 </div>
 </section>
 
-<!-- Experience -->
-<section class="section" id="experience">
-<div class="container">
-    <div class="section-heading reveal"><h2>Work <span>Experience</span></h2><p>My professional journey in embedded engineering</p></div>
-    <div class="experience-list">
-
-        <div class="experience-card reveal">
-            <div class="experience-header">
-                <div>
-                    <h3>Senior Engineer</h3>
-                    <p class="company">Ielektron Technologies Engineering Pvt. Ltd.</p>
-                </div>
-                <span class="date">September 2025 – June 2026</span>
-            </div>
-            <ul>
-                <li>Worked on Bluetooth-based lock and unlock functionality for the Royal Enfield Flying Flea C6.</li>
-                <li>Worked with CYBT-413061-02 Bluetooth platform.</li>
-                <li>Worked with Bluetooth profiles including A2DP, AVRCP and HFP.</li>
-                <li>Collaborated with UI/UX teams for product functionality and integration.</li>
-            </ul>
-        </div>
-
-        <div class="experience-card reveal">
-            <div class="experience-header">
-                <div>
-                    <h3>Embedded Engineer</h3>
-                    <p class="company">Thingularity Consulting Pvt. Ltd.</p>
-                </div>
-                <span class="date">May 2024 – September 2025</span>
-            </div>
-            <ul>
-                <li>Developed a gaming proof of concept using STM32 UART, ESP32-S3, BLE and a mobile application.</li>
-                <li>Worked on the Spoonified Smart Spoon using ESP32, UART, AVR, BLE and Wi-Fi provisioning.</li>
-                <li>Worked on the Kalamaazo Smart Grill Oven using MQTT, BLE and UART.</li>
-                <li>Contributed to SGI Lighting solutions using STM32 and ESP32.</li>
-                <li>Worked on IoT integration using AWS IoT Core.</li>
-                <li>Participated in technology exhibitions across Delhi, Kolkata, Bangalore and Mumbai.</li>
-            </ul>
-        </div>
-
-        <div class="experience-card reveal">
-            <div class="experience-header">
-                <div>
-                    <h3>Embedded Firmware Engineer</h3>
-                    <p class="company">iTriangle Infotech Pvt. Ltd.</p>
-                </div>
-                <span class="date">August 2022 – April 2024</span>
-            </div>
-            <ul>
-                <li>Worked on the BH101-4G Plus device using Neoway N58 and NXP KW36 platforms.</li>
-                <li>Performed field testing and firmware validation.</li>
-                <li>Prepared and executed PRS/SRS test cases.</li>
-                <li>Performed aQuila-Blue Sync testing.</li>
-                <li>Worked on CAN PID acquisition and protocol reverse engineering.</li>
-                <li>Provided technical support and troubleshooting for customer-related issues.</li>
-            </ul>
-        </div>
-
-    </div>
+<section class="s" id="experience">
+<div class="w row">
+  <div><h2>Work experience</h2><p class="sub">My professional journey in embedded engineering</p></div>
+  <div id="xp"></div>
 </div>
 </section>
 
-<!-- Education -->
-<section class="section" id="education">
-<div class="container">
-    <div class="section-heading reveal"><h2>My <span>Education</span></h2><p>Academic background</p></div>
-    <div class="education-grid">
-        <div class="education-card reveal">
-            <i class="fas fa-university"></i>
-            <h3>SDM College of Engineering & Technology</h3>
-            <p>Bachelor of Engineering — Electrical & Electronics Engineering</p>
-            <p>Dharwad, Karnataka</p>
-            <span class="education-date">August 2018 – July 2022</span>
-        </div>
-        <div class="education-card reveal">
-            <i class="fas fa-book-open"></i>
-            <h3>Aryabhata PU Science College</h3>
-            <p>Pre-University Course — PCMB</p>
-            <p>Dharwad, Karnataka</p>
-            <span class="education-date">May 2016 – May 2018</span>
-        </div>
-        <div class="education-card reveal">
-            <i class="fas fa-school"></i>
-            <h3>Kendriya Vidyalaya Sangathan</h3>
-            <p>CBSE School Education</p>
-            <p>Dharwad, Karnataka</p>
-            <span class="education-date">March 2006 – March 2016</span>
-        </div>
-    </div>
+<section class="s" id="education">
+<div class="w row">
+  <div><h2>Education</h2><p class="sub">Academic background</p></div>
+  <div id="ed"></div>
 </div>
 </section>
 
-<!-- Certifications -->
-<section class="section" id="certifications">
-<div class="container">
-    <div class="section-heading reveal"><h2>My <span>Certifications</span></h2><p>Courses and professional learning achievements</p></div>
-    <div class="cert-grid">
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-certificate"></i></div><div><h3>Mastering Data Structures & Algorithms using C and C++</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-3a82687b-51a3-417f-8014-1f8c12a923fc/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-code"></i></div><div><h3>CSS (Basic)</h3><p>HackerRank</p><a href="https://www.hackerrank.com/certificates/0e44c21c7365" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fab fa-python"></i></div><div><h3>Python (Basic)</h3><p>HackerRank</p><a href="https://www.hackerrank.com/certificates/e146e1266336" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-laptop-code"></i></div><div><h3>Software Engineering</h3><p>HackerRank</p><a href="https://www.hackerrank.com/certificates/b6e3c7dd5cb4" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-microchip"></i></div><div><h3>Microcontroller Embedded C Programming: Absolute Beginners</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-9f9c59a2-1d17-46ed-a568-f7c3da6653e2/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-tasks"></i></div><div><h3>Mastering RTOS: Hands on FreeRTOS and STM32Fx with Debugging</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-d8c023f3-21eb-4d26-9779-a4e48f6c82a9/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-microchip"></i></div><div><h3>Mastering Microcontroller and Embedded Driver Development</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-29df9b75-4ac0-4761-8205-72ad74013a27/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-memory"></i></div><div><h3>ARM Cortex M Microcontroller DMA Programming Demystified</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-5d384c9e-2e05-4938-bfde-bc4f4b7b1d42/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-mobile-alt"></i></div><div><h3>The Complete Flutter Development Bootcamp with Dart</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-dc40ac80-6868-4678-9971-ada1f6fa3c86/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fab fa-bluetooth-b"></i></div><div><h3>Bluetooth Low Energy (BLE) From Ground Up™</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-78814fb9-c706-4fb4-bba4-471171107bbc/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-tools"></i></div><div><h3>Mastering STM32CubeMX 5 and CubeIDE - Embedded Systems</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-a7e38b5e-55c6-4a56-88ef-c6f88b9a8081/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-wave-square"></i></div><div><h3>Mastering Microcontroller: Timers, PWM, CAN, Low Power (MCU2)</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-3292b35c-4882-4ab3-bada-745dbdf085f6/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-project-diagram"></i></div><div><h3>Embedded System Design using UML State Machines</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-29da0e53-7698-4230-bdb7-b7a440a4971e/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fas fa-download"></i></div><div><h3>STM32Fx Microcontroller Custom Bootloader Development</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-13f37160-4a90-4626-b4f2-7f00a6993b9a/" target="_blank">View Certificate ↗</a></div></div>
-
-        <div class="certificate-card reveal"><div class="certificate-icon"><i class="fab fa-python"></i></div><div><h3>GUI Development with Python and Tkinter</h3><p>Udemy</p><a href="https://www.udemy.com/certificate/UC-532a1cf1-c425-457e-a746-1da4a3ce86b0/" target="_blank">View Certificate ↗</a></div></div>
-
-    </div>
+<section class="s" id="certifications">
+<div class="w row">
+  <div><h2>Certifications</h2><p class="sub">Courses and professional learning achievements</p></div>
+  <div class="cg" id="ce"></div>
 </div>
 </section>
 
-<!-- Achievements -->
-<section class="section" id="achievements">
-<div class="container">
-    <div class="section-heading reveal"><h2>Achievements & <span>Activities</span></h2><p>Beyond engineering</p></div>
-    <div class="achievement-grid">
-        <div class="achievement-card reveal"><i class="fas fa-medal"></i><h3>National-Level Hockey</h3><p>Represented KVS NAL Bangalore 2 times.</p></div>
-        <div class="achievement-card reveal"><i class="fas fa-trophy"></i><h3>Regional-Level Hockey</h3><p>Represented KVS Dharwad 5 times.</p></div>
-        <div class="achievement-card reveal"><i class="fas fa-chess-knight"></i><h3>Regional-Level Chess</h3><p>Represented KVS Dharwad 5 times.</p></div>
-    </div>
+<section class="s" id="achievements">
+<div class="w row">
+  <div><h2>Achievements &amp; activities</h2><p class="sub">Beyond engineering</p></div>
+  <div id="ac"></div>
 </div>
 </section>
 
-<!-- Developer Profiles -->
-<section class="section" id="profiles">
-<div class="container">
-    <div class="section-heading reveal"><h2>Developer <span>Profiles</span></h2><p>Find me across developer communities</p></div>
-    <div class="profile-grid">
-        <a class="profile-card reveal" href="https://github.com/SharanuND" target="_blank"><i class="fab fa-github"></i><div><h3>GitHub</h3><p>Projects & repositories</p></div></a>
-        <a class="profile-card reveal" href="https://www.linkedin.com/in/sharanu-dibbadamani/" target="_blank"><i class="fab fa-linkedin"></i><div><h3>LinkedIn</h3><p>Professional profile</p></div></a>
-        <a class="profile-card reveal" href="https://leetcode.com/u/Sharanu2001/" target="_blank"><i class="fas fa-code"></i><div><h3>LeetCode</h3><p>Problem solving</p></div></a>
-        <a class="profile-card reveal" href="https://www.hackerrank.com/profile/sharanudibbadam1" target="_blank"><i class="fab fa-hackerrank"></i><div><h3>HackerRank</h3><p>Programming challenges</p></div></a>
-        <a class="profile-card reveal" href="https://www.hackerearth.com/@sharanu14/" target="_blank"><i class="fas fa-laptop-code"></i><div><h3>HackerEarth</h3><p>Technical profile</p></div></a>
-        <a class="profile-card reveal" href="https://dev.to/sharanund" target="_blank"><i class="fab fa-dev"></i><div><h3>DEV Community</h3><p>Developer community</p></div></a>
-    </div>
+<section class="s" id="profiles">
+<div class="w row">
+  <div><h2>Developer profiles</h2><p class="sub">Find me across developer communities</p></div>
+  <div class="pr" id="pf"></div>
 </div>
 </section>
 
-<!-- Contact -->
-<section class="section" id="contact">
-<div class="container">
-    <div class="section-heading reveal"><h2>Get In <span>Touch</span></h2><p>Let's connect and discuss opportunities</p></div>
-    <div class="contact-box reveal">
-        <h3>Have an opportunity or project?</h3>
-        <p>I'm open to discussing embedded firmware engineering opportunities, technical collaborations and interesting projects.</p>
-        <a class="contact-email" href="mailto:work.sharanu@gmail.com"><i class="fas fa-envelope"></i> work.sharanu@gmail.com</a><br>
-        <a href="mailto:work.sharanu@gmail.com" class="btn btn-primary">Send Me an Email <i class="fas fa-paper-plane"></i></a>
-    </div>
+<section class="s" id="contact">
+<div class="w row">
+  <div><h2>Get in touch</h2><p class="sub">Let's connect and discuss opportunities</p></div>
+  <div class="t">
+    <p>Have an opportunity or project? I'm open to discussing embedded firmware engineering opportunities, technical collaborations and interesting projects.</p>
+    <a class="mail" href="mailto:work.sharanu@gmail.com">work.sharanu@gmail.com</a>
+  </div>
 </div>
 </section>
 
 <footer>
-<div class="container">
-    <p>© 2026 Sharanu N Dibbadamani. All rights reserved.</p>
-    <p>Designed with <i class="fas fa-heart" style="color:#13d5ec"></i> and passion for technology.</p>
+<div class="w">
+  <p>© 2026 Sharanu N Dibbadamani. All rights reserved.</p>
+  <p>Designed with ♥ and passion for technology.</p>
 </div>
 </footer>
 
-<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-
 <script>
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const $=s=>document.querySelector(s),B=document.body;
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    const icon = menuToggle.querySelector("i");
-    icon.classList.toggle("fa-bars");
-    icon.classList.toggle("fa-xmark");
-});
+/* ---------- Content ---------- */
+const SK=[
+['Programming Languages','C, C++, Python'],
+['Embedded Systems','Embedded C, Bare-metal Programming, Device Drivers, Bootloaders, DMA, Firmware Debugging'],
+['RTOS','FreeRTOS, Zephyr RTOS, Tasks, Queues, Semaphores, Mutexes, Timers'],
+['Communication Protocols','UART, SPI, I2C, CAN, MQTT'],
+['Wireless Technologies','BLE, Classic Bluetooth, A2DP, AVRCP, HFP, Wi-Fi'],
+['Microcontrollers','STM32, ESP32, NXP S32K3XX, CYBT-413061-02'],
+['Development Tools','Git, GitHub, GitLab, Bitbucket, SourceTree, TortoiseGit, MATLAB, Simulink'],
+['Debugging & Testing','JTAG, GDB, Logic Analyzer, Oscilloscope, Docklight, TestLink, Bugzilla'],
+['IoT & Other Tools','AWS IoT Core, SavvyCAN, PEAK CAN View, OBD Emulator, MS Excel']];
+const XP=[
+['Senior Engineer','Ielektron Technologies Engineering Pvt. Ltd.','September 2025 – June 2026',[
+'Worked on Bluetooth-based lock and unlock functionality for the Royal Enfield Flying Flea C6.',
+'Worked with CYBT-413061-02 Bluetooth platform.',
+'Worked with Bluetooth profiles including A2DP, AVRCP and HFP.',
+'Collaborated with UI/UX teams for product functionality and integration.']],
+['Embedded Engineer','Thingularity Consulting Pvt. Ltd.','May 2024 – September 2025',[
+'Developed a gaming proof of concept using STM32 UART, ESP32-S3, BLE and a mobile application.',
+'Worked on the Spoonified Smart Spoon using ESP32, UART, AVR, BLE and Wi-Fi provisioning.',
+'Worked on the Kalamaazo Smart Grill Oven using MQTT, BLE and UART.',
+'Contributed to SGI Lighting solutions using STM32 and ESP32.',
+'Worked on IoT integration using AWS IoT Core.',
+'Participated in technology exhibitions across Delhi, Kolkata, Bangalore and Mumbai.']],
+['Embedded Firmware Engineer','iTriangle Infotech Pvt. Ltd.','August 2022 – April 2024',[
+'Worked on the BH101-4G Plus device using Neoway N58 and NXP KW36 platforms.',
+'Performed field testing and firmware validation.',
+'Prepared and executed PRS/SRS test cases.',
+'Performed aQuila-Blue Sync testing.',
+'Worked on CAN PID acquisition and protocol reverse engineering.',
+'Provided technical support and troubleshooting for customer-related issues.']]];
+const ED=[
+['SDM College of Engineering & Technology','Bachelor of Engineering — Electrical & Electronics Engineering','Dharwad, Karnataka','August 2018 – July 2022'],
+['Aryabhata PU Science College','Pre-University Course — PCMB','Dharwad, Karnataka','May 2016 – May 2018'],
+['Kendriya Vidyalaya Sangathan','CBSE School Education','Dharwad, Karnataka','March 2006 – March 2016']];
+const AC=[
+['National-Level Hockey','Represented KVS NAL Bangalore 2 times.'],
+['Regional-Level Hockey','Represented KVS Dharwad 5 times.'],
+['Regional-Level Chess','Represented KVS Dharwad 5 times.']];
+const PF=[
+['GitHub','Projects & repositories','https://github.com/SharanuND'],
+['LinkedIn','Professional profile','https://www.linkedin.com/in/sharanu-dibbadamani/'],
+['LeetCode','Problem solving','https://leetcode.com/u/Sharanu2001/'],
+['HackerRank','Programming challenges','https://www.hackerrank.com/profile/sharanudibbadam1'],
+['HackerEarth','Technical profile','https://www.hackerearth.com/@sharanu14/'],
+['DEV Community','Developer community','https://dev.to/sharanund']];
+/* ids starting "h:" are HackerRank, the rest are Udemy */
+const CE=[
+['Mastering Data Structures & Algorithms using C and C++','3a82687b-51a3-417f-8014-1f8c12a923fc'],
+['CSS (Basic)','h:0e44c21c7365'],
+['Python (Basic)','h:e146e1266336'],
+['Software Engineering','h:b6e3c7dd5cb4'],
+['Microcontroller Embedded C Programming: Absolute Beginners','9f9c59a2-1d17-46ed-a568-f7c3da6653e2'],
+['Mastering RTOS: Hands on FreeRTOS and STM32Fx with Debugging','d8c023f3-21eb-4d26-9779-a4e48f6c82a9'],
+['Mastering Microcontroller and Embedded Driver Development','29df9b75-4ac0-4761-8205-72ad74013a27'],
+['ARM Cortex M Microcontroller DMA Programming Demystified','5d384c9e-2e05-4938-bfde-bc4f4b7b1d42'],
+['The Complete Flutter Development Bootcamp with Dart','dc40ac80-6868-4678-9971-ada1f6fa3c86'],
+['Bluetooth Low Energy (BLE) From Ground Up™','78814fb9-c706-4fb4-bba4-471171107bbc'],
+['Mastering STM32CubeMX 5 and CubeIDE - Embedded Systems','a7e38b5e-55c6-4a56-88ef-c6f88b9a8081'],
+['Mastering Microcontroller: Timers, PWM, CAN, Low Power (MCU2)','3292b35c-4882-4ab3-bada-745dbdf085f6'],
+['Embedded System Design using UML State Machines','29da0e53-7698-4230-bdb7-b7a440a4971e'],
+['STM32Fx Microcontroller Custom Bootloader Development','13f37160-4a90-4626-b4f2-7f00a6993b9a'],
+['GUI Development with Python and Tkinter','532a1cf1-c425-457e-a746-1da4a3ce86b0']];
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        const icon = menuToggle.querySelector("i");
-        icon.classList.add("fa-bars");
-        icon.classList.remove("fa-xmark");
+const kv=(l,r)=>`<div class="kv"><div>${l}</div><div>${r}</div></div>`;
+$('#sk').innerHTML=SK.map(([a,b])=>kv(`<b>${a}</b>`,b)).join('');
+$('#xp').innerHTML=XP.map(([r,c,d,l])=>kv(`<b>${r}</b><i>${c}</i><small>${d}</small>`,`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`)).join('');
+$('#ed').innerHTML=ED.map(([s,d,p,t])=>kv(`<b>${s}</b><small>${t}</small>`,`${d}<br>${p}`)).join('');
+$('#ac').innerHTML=AC.map(([a,b])=>kv(`<b>${a}</b>`,b)).join('');
+$('#pf').innerHTML=PF.map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span>${d}</span></a>`).join('');
+$('#ce').innerHTML=CE.map(([t,id])=>{const h=id.startsWith('h:');
+  return `<a href="${h?'https://www.hackerrank.com/certificates/'+id.slice(2):'https://www.udemy.com/certificate/UC-'+id+'/'}" target="_blank" rel="noopener" title="View certificate">${t}<span>${h?'HackerRank':'Udemy'}</span></a>`}).join('');
+
+/* ---------- Tear the screen ---------- */
+const T=$('#tear');
+if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){T.remove()}
+else{
+  B.classList.add('locked');
+  const a=T.firstElementChild,b=a.cloneNode(true);
+  b.setAttribute('aria-hidden','true');T.append(b);T.tabIndex=0;T.setAttribute('aria-label','Open portfolio');
+  /* one jagged tear line shared by both halves */
+  const P=[];for(let i=0;i<=24;i++)P.push([i*100/24,50+(i&&i<24?(Math.random()-.5)*9:0)]);
+  const f=p=>p.map(q=>q[0]+'% '+q[1]+'%').join(',');
+  a.firstElementChild.style.clipPath=`polygon(0 0,100% 0,${f([...P].reverse())})`;
+  b.firstElementChild.style.clipPath=`polygon(0 100%,${f(P)},100% 100%)`;
+  let p=0,busy=0,mv=0,sx=null,sy=0,sp=0;
+  /* both halves hinge on the right edge, so the rip opens from the left */
+  const set=v=>{p=v;a.style.transform=`rotate(${-v*16}deg)`;b.style.transform=`rotate(${v*16}deg)`};
+  const go=(to,ms,end)=>{const from=p,t0=performance.now();busy=1;
+    const s=n=>{const k=Math.min((n-t0)/ms,1);set(from+(to-from)*(k<.5?2*k*k:1-(-2*k+2)**2/2));k<1?requestAnimationFrame(s):(busy=0,end&&end())};
+    requestAnimationFrame(s)};
+  const open=()=>{if(busy||!T.isConnected)return;T.style.transition='opacity .5s ease .35s';T.style.opacity=0;
+    go(1.9,900,()=>{T.remove();B.classList.remove('locked')})};
+  T.onpointerdown=e=>{if(busy)return;sx=e.clientX;sy=e.clientY;sp=p;mv=0;T.setPointerCapture(e.pointerId)};
+  T.onpointermove=e=>{if(sx==null)return;const d=Math.hypot(e.clientX-sx,e.clientY-sy);if(d>8)mv=1;set(Math.min(1,sp+d/(innerWidth*.6)))};
+  T.onpointerup=T.onpointercancel=()=>{if(sx==null)return;sx=null;(p>.45||!mv)?open():go(0,350)};
+  addEventListener('keydown',e=>{if(T.isConnected&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();open()}});
+}
+
+/* ---------- Skill chips with simple physics ---------- */
+const pit=$('#pit');
+const N=['C','C++','Python','Embedded C','FreeRTOS','Zephyr','STM32','ESP32','NXP S32K3XX','BLE','A2DP','AVRCP','HFP','Wi-Fi','UART','SPI','I2C','CAN','MQTT','DMA','Bootloaders','JTAG','GDB','AWS IoT Core','Git','MATLAB','Simulink'];
+const cs=N.map((n,i)=>{const e=document.createElement('div');e.className='chip'+(i%5?'':' a');e.textContent=n;pit.append(e);return{e,x:0,y:-999,vx:0,vy:0,w:0,h:0,d:0}});
+let drag=null;
+function start(){
+  const W0=pit.clientWidth;
+  cs.forEach((c,i)=>{c.w=c.e.offsetWidth;c.h=c.e.offsetHeight;c.x=Math.random()*(W0-c.w);c.y=-c.h-i*70;c.vx=(Math.random()-.5)*4});
+  (function loop(){
+    const W=pit.clientWidth,H=pit.clientHeight;
+    cs.forEach(c=>{
+      if(c.d){c.vx*=.8;c.vy*=.8;return}
+      c.vy+=.55;c.x+=c.vx;c.y+=c.vy;c.vx*=.995;
+      if(c.x<0){c.x=0;c.vx*=-.5}
+      if(c.x+c.w>W){c.x=W-c.w;c.vx*=-.5}
+      if(c.y+c.h>H){c.y=H-c.h;c.vy*=-.4;c.vx*=.9;if(Math.abs(c.vy)<1.2)c.vy=0}
     });
-});
-
-// Change BOTH icon and text every 2 seconds
-const changingText = document.getElementById("changingText");
-const changingIcon = document.getElementById("changingIcon");
-
-const heroItems = [
-    {
-        text: "EMBEDDED SYSTEMS",
-        icon: "fas fa-microchip"
-    },
-    {
-        text: "MOBILE APP DEVELOPMENT",
-        icon: "fas fa-mobile-screen-button"
-    },
-    {
-        text: "WEB DEVELOPMENT",
-        icon: "fas fa-laptop-code"
-    },
-    {
-        text: "TEACHER",
-        icon: "fas fa-graduation-cap"
+    for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
+      const a=cs[i],b=cs[j];
+      const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+      if(ox<=0||oy<=0)continue;
+      const wa=a.d?0:1,wb=b.d?0:1,t=wa+wb;if(!t)continue;
+      if(oy<ox){const s=a.y<b.y?-1:1;a.y+=s*oy*wa/t;b.y-=s*oy*wb/t;a.vy*=.4;b.vy*=.4}
+      else{const s=a.x<b.x?-1:1;a.x+=s*ox*wa/t;b.x-=s*ox*wb/t;const v=a.vx;a.vx=b.vx*.8;b.vx=v*.8}
     }
-];
-
-let currentIndex = 0;
-
-setInterval(() => {
-    changingText.classList.add("fade-out");
-    changingIcon.classList.add("fade-out");
-
-    setTimeout(() => {
-        currentIndex = (currentIndex + 1) % heroItems.length;
-
-        changingText.textContent = heroItems[currentIndex].text;
-        changingIcon.className = heroItems[currentIndex].icon;
-
-        changingText.classList.remove("fade-out");
-        changingIcon.classList.remove("fade-out");
-    }, 400);
-
-}, 2000);
-
-// Scroll progress and back-to-top
-const progress = document.getElementById("topProgress");
-const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percentage = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-
-    progress.style.width = percentage + "%";
-    backToTop.classList.toggle("show", scrollTop > 400);
+    cs.forEach(c=>c.e.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.vx*2}deg)`);
+    requestAnimationFrame(loop);
+  })();
+}
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();start()}},{threshold:.3}).observe(pit);
+pit.addEventListener('pointerdown',e=>{
+  const c=cs.find(c=>c.e===e.target);if(!c)return;
+  const r=pit.getBoundingClientRect();
+  drag={c,ox:e.clientX-r.left-c.x,oy:e.clientY-r.top-c.y};c.d=1;c.vx=c.vy=0;pit.setPointerCapture(e.pointerId);
 });
-
-backToTop.addEventListener("click", () => {
-    window.scrollTo({top: 0, behavior: "smooth"});
+pit.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const{c,ox,oy}=drag,r=pit.getBoundingClientRect();
+  const nx=Math.max(0,Math.min(pit.clientWidth-c.w,e.clientX-r.left-ox)),ny=Math.max(0,Math.min(pit.clientHeight-c.h,e.clientY-r.top-oy));
+  c.vx=nx-c.x;c.vy=ny-c.y;c.x=nx;c.y=ny;
 });
-
-// Reveal animations
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-        }
-    });
-}, {threshold: 0.12});
-
-document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
-
-// Active navigation link
-const sections = document.querySelectorAll("section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-    let currentSection = "";
-
-    sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 150) {
-            currentSection = section.id;
-        }
-    });
-
-    navigationLinks.forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + currentSection
-        );
-    });
-});
+const rel=()=>{if(!drag)return;const c=drag.c,k=v=>Math.max(-40,Math.min(40,v));c.d=0;c.vx=k(c.vx);c.vy=k(c.vy);drag=null};
+pit.addEventListener('pointerup',rel);pit.addEventListener('pointercancel',rel);
 </script>
 </body>
-</html>
+</html> 
