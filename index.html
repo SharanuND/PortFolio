@@ -19,7 +19,7 @@ h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;let
 .w{width:min(1180px,90%);margin:auto}
 
 /* Tear intro */
-#tear{position:fixed;inset:0;z-index:100;touch-action:none;cursor:ew-resize}
+#tear{position:fixed;inset:0;z-index:100;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' transform='translate(32 0) scale(-1 1)'%3E%3Cg stroke='%23fff' stroke-width='5'%3E%3Cpath d='M8 19.6L29 7M8 12.4L29 25'/%3E%3Ccircle cx='6.5' cy='20.5' r='3.2'/%3E%3Ccircle cx='6.5' cy='11.5' r='3.2'/%3E%3C/g%3E%3Cg stroke='%230a1226' stroke-width='2.4'%3E%3Cpath d='M8 19.6L29 7M8 12.4L29 25'/%3E%3Ccircle cx='6.5' cy='20.5' r='3.2'/%3E%3Ccircle cx='6.5' cy='11.5' r='3.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 3 16,ew-resize}
 .half{position:absolute;inset:0;transform-origin:100% 50%;filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));will-change:transform}
 .cover{position:absolute;inset:0;background:radial-gradient(circle,rgba(227,176,91,.45) 1.5px,transparent 2px) 0 0/34px 34px,var(--sm);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 7vw}
 .cover h1{font-size:clamp(40px,8.5vw,128px);font-weight:800;line-height:.95}
@@ -31,6 +31,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,18,38,.
 nav{height:64px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:20px;font-weight:800}
 nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mu)}
+nav ul a{white-space:nowrap}
 nav ul a:hover{color:var(--cu)}
 
 /* Hero */
@@ -81,6 +82,7 @@ footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:1
 .chip.a{background:var(--cu);color:var(--bd)}
 .chip:active{cursor:grabbing}
 
+@media(max-width:1040px){nav ul{gap:12px}}
 @media(max-width:800px){
   .row,.kv,.cg{grid-template-columns:1fr}
   .row{gap:24px}
@@ -108,6 +110,7 @@ footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:1
     <li><a href="#education">Education</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#profiles">Developer profiles</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -128,7 +131,7 @@ footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:1
     <a href="mailto:work.sharanu@gmail.com">Email</a>
     <a href="https://leetcode.com/u/Sharanu2001/" target="_blank" rel="noopener">LeetCode</a>
   </div>
-  <div class="also"><span>Embedded Systems</span><span>Mobile App Development</span><span>Web Development</span><span>Teacher</span></div>
+  <div class="also"><span>Embedded Systems</span><span>Mobile App Development</span><span>Web Development</span><span>Developer</span></div>
 </div>
 </section>
 
@@ -362,4 +365,4 @@ const rel=()=>{if(!drag)return;const c=drag.c,k=v=>Math.max(-40,Math.min(40,v));
 pit.addEventListener('pointerup',rel);pit.addEventListener('pointercancel',rel);
 </script>
 </body>
-</html> 
+</html>
